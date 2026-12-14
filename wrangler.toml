@@ -1,0 +1,12 @@
+name = "cloudflare-kalphari"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-12-01"
+
+# The Worker is built by worker-build (see AGENTS.md); CI and local dev
+# both produce build/worker/shim.mjs + the .wasm artifact.
+[build]
+command = "cargo install -q worker-build && worker-build --release"
+
+# Static assets (CSS, JS, SVG diagrams) served straight from the edge.
+[assets]
+directory = "./public"

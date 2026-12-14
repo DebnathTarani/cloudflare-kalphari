@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site_title }}</title>
+  <meta name="description" content="{{ site_tagline }}">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to projects</a>
+  <header class="site-header">
+    <p class="brand">
+      <span class="brand__prompt" aria-hidden="true">$</span>
+      <a href="/">{{ site_title }}</a>
+    </p>
+    <button class="theme-toggle" id="theme-toggle" type="button"
+            aria-label="Switch between dark and light theme">
+      <span aria-hidden="true">◐</span> theme
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Introduction">
+      <h1>{{ site_tagline }}</h1>
+    </section>
+
+    <nav class="filters" id="filters" aria-label="Filter projects by category">
+      <a class="pill{% if active_slug == "" %} pill--active{% endif %}"
+         href="/?category=all">All</a>
+      {% for category in categories %}
+      <a class="pill{% if category.slug() == active_slug %} pill--active{% endif %}"
+         href="/?category={{ category.slug() }}">{{ category.label() }}</a>
+      {% endfor %}
+    </nav>
+
+    <section id="work" aria-label="Project grid" aria-live="polite">
+      {% include "partials/project_grid.html" %}
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with Rust on Cloudflare Workers — deployed via GitHub Actions.</p>
+  </footer>
+
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

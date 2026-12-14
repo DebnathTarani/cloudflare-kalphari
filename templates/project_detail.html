@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ project.title }} — kalphari</title>
+  <meta name="description" content="{{ project.tagline }}">
+  <link rel="canonical" href="/projects/{{ project.slug }}">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#case-study">Skip to case study</a>
+  <header class="site-header">
+    <p class="brand">
+      <span class="brand__prompt" aria-hidden="true">$</span>
+      <a href="/">kalphari — network engineering &amp; automation</a>
+    </p>
+    <button class="theme-toggle" id="theme-toggle" type="button"
+            aria-label="Switch between dark and light theme">
+      <span aria-hidden="true">◐</span> theme
+    </button>
+  </header>
+
+  <main class="study" id="case-study">
+    <nav class="crumbs"><a href="/?category={{ project.category.slug() }}">← back to {{ project.category.label() }} projects</a></nav>
+
+    <article>
+      <header class="study__head">
+        <span class="badge {{ project.category.badge_class() }}">{{ project.category.label() }}</span>
+        <h1>{{ project.title }}</h1>
+        <p class="study__tagline">{{ project.tagline }}</p>
+        <p class="study__meta mono">
+          status: {{ project.status }} · first shipped: {{ project.year }}
+          {% if let Some(repo_url) = project.repo_url %}
+          · <a href="{{ repo_url }}">repository</a>
+          {% endif %}
+        </p>
+      </header>
+
+      <p class="study__summary">{{ project.summary }}</p>
+
+      <h2 class="study__heading">Key outcomes</h2>
+      <ul class="study__highlights">
+        {% for highlight in project.highlights %}
+        <li>{{ highlight }}</li>
+        {% endfor %}
+      </ul>
+
+      <h2 class="study__heading">Tech stack</h2>
+      <ul class="card__stack" aria-label="Tech stack">
+        {% for tech in project.tech_stack %}
+        <li class="chip mono">{{ tech }}</li>
+        {% endfor %}
+      </ul>
+
+      {% if let Some(diagram) = project.diagram_svg %}
+      <figure class="study__figure">
+        <img src="{{ diagram }}" alt="Architecture diagram for {{ project.title }}" loading="lazy">
+        <figcaption>Architecture overview — rendered from the diagram store.</figcaption>
+      </figure>
+      {% endif %}
+
+      {% for section in project.sections %}
+      <section class="study__section">
+        <h2 class="study__heading">{{ section.heading }}</h2>
+        {% for block in section.blocks %}
+        {% match block %}
+        {% when crate::core::model::Block::Paragraph(text) %}
+        <p>{{ text }}</p>
+        {% when crate::core::model::Block::Bullets(items) %}
+        <ul>
+          {% for item in items %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {% when crate::core::model::Block::Code { lang, source } %}
+        <pre class="mono"><code class="language-{{ lang }}">{{ source }}</code></pre>
+        {% endmatch %}
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with Rust on Cloudflare Workers — deployed via GitHub Actions.</p>
+  </footer>
+
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

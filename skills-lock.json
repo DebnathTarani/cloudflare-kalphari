@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "cloudflare-project-setup": {
+      "commit": "247ed6da91264f17b5bdb664659f33757a6c68d2",
+      "computedHash": "9a8543d8e8691fc0da1d10031d9aa24540f935373f8c029ca497db279c11660d",
+      "skillPath": "skills/cloudflare-project-setup/SKILL.md",
+      "source": "s8sskills/cloudflare",
+      "sourceType": "github"
+    },
+    "cloudflare-workers-deploy": {
+      "commit": "247ed6da91264f17b5bdb664659f33757a6c68d2",
+      "computedHash": "b1854e9df6f888174ca057ab3d713fb1ba734e0d43af66331dd9a35e47c53afc",
+      "skillPath": "skills/cloudflare-workers-deploy/SKILL.md",
+      "source": "s8sskills/cloudflare",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "github-actions": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "ad180ec4e5dbc0b73695c269cd9e1bae465222ab7afb27ea4df2c162efcaadee",
+      "skillPath": "skills/github-actions/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
+    },
+    "rust-skills": {
+      "commit": "0e94a9e517cb2539bfd30694f5d785f610c27374",
+      "computedHash": "eb4cf75480d31d48bd1ff4f4ac7d9eabe19b50e294d3166fc558b9d8adf526c4",
+      "skillPath": "SKILL.md",
+      "source": "leonardomso/rust-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

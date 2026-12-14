@@ -1,0 +1,26 @@
+<div class="grid" id="project-grid" data-active="{{ active_slug }}">
+  {% if projects.is_empty() %}
+  <p class="empty" role="status">No projects in this category yet — check back soon, or browse
+    <a href="/?category=all">everything</a>.</p>
+  {% else %}
+  {% for project in projects %}
+  <article class="card">
+    <header class="card__head">
+      <span class="badge {{ project.category.badge_class() }}">{{ project.category.label() }}</span>
+      <span class="card__status mono">{{ project.status }} · {{ project.year }}</span>
+    </header>
+    <h2 class="card__title">
+      <a href="/projects/{{ project.slug }}">{{ project.title }}</a>
+    </h2>
+    <p class="card__tagline">{{ project.tagline }}</p>
+    <p class="card__summary">{{ project.summary }}</p>
+    <ul class="card__stack" aria-label="Tech stack">
+      {% for tech in project.tech_stack %}
+      <li class="chip mono">{{ tech }}</li>
+      {% endfor %}
+    </ul>
+    <a class="card__link" href="/projects/{{ project.slug }}">Read the case study<span aria-hidden="true"> →</span></a>
+  </article>
+  {% endfor %}
+  {% endif %}
+</div>

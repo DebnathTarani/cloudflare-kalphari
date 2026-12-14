@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="Automation pipeline: discovery, compliance audit, staged upgrades, NetBox sync">
+  <style>
+    .box { fill: #1a2029; stroke: #2a3340; }
+    .stage { stroke: #6fbf73; }
+    .gate { stroke: #e8a33d; }
+    .ln { stroke: #8b98a8; stroke-width: 1.5; fill: none; marker-end: url(#ar); }
+    text { fill: #dbe2ea; font: 12px ui-monospace, Menlo, monospace; }
+    .t-dim { fill: #8b98a8; font-size: 10px; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#8b98a8"/>
+    </marker>
+  </defs>
+
+  <rect class="box stage" x="20" y="80" width="120" height="48" rx="8"/>
+  <text x="46" y="100">discovery</text>
+  <text x="30" y="116" class="t-dim">SSH · Netconf</text>
+
+  <rect class="box stage" x="180" y="80" width="120" height="48" rx="8"/>
+  <text x="198" y="100">compliance</text>
+  <text x="192" y="116" class="t-dim">golden diff</text>
+
+  <rect class="box gate" x="340" y="80" width="130" height="48" rx="8"/>
+  <text x="356" y="100">upgrade wave</text>
+  <text x="352" y="116" class="t-dim">pre-flight gates</text>
+
+  <rect class="box stage" x="510" y="80" width="110" height="48" rx="8"/>
+  <text x="524" y="100">NetBox</text>
+  <text x="518" y="116" class="t-dim">inventory sync</text>
+
+  <path class="ln" d="M140 104 L180 104"/>
+  <path class="ln" d="M300 104 L340 104"/>
+  <path class="ln" d="M470 104 L510 104"/>
+
+  <rect class="box gate" x="340" y="180" width="130" height="40" rx="8"/>
+  <text x="352" y="205">rollback on fail</text>
+  <path class="ln" d="M405 128 L405 180"/>
+</svg>

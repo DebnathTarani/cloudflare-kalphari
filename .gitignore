@@ -1,0 +1,8 @@
+/target/
+/build/
+/.wrangler/
+.dev.vars
+/dist/
+/node_modules/
+_states/
+skills-lock.json.bak

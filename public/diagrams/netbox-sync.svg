@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="NetBox sync topology: diode ingestion, staging schema, reconciliation jobs, live database">
+  <style>
+    .box { fill: #1a2029; stroke: #2a3340; }
+    .src { stroke: #8b98a8; }
+    .truth { stroke: #e8a33d; }
+    .ln { stroke: #8b98a8; stroke-width: 1.5; fill: none; marker-end: url(#ar2); }
+    text { fill: #dbe2ea; font: 12px ui-monospace, Menlo, monospace; }
+    .t-dim { fill: #8b98a8; font-size: 10px; }
+  </style>
+  <defs>
+    <marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#8b98a8"/>
+    </marker>
+  </defs>
+
+  <rect class="box src" x="20" y="60" width="120" height="46" rx="8"/>
+  <text x="32" y="80">WLC · switches</text>
+  <text x="26" y="96" class="t-dim">raw state stream</text>
+
+  <rect class="box src" x="20" y="150" width="120" height="46" rx="8"/>
+  <text x="32" y="170">network diode</text>
+  <text x="30" y="186" class="t-dim">one-way feed</text>
+
+  <rect class="box src" x="220" y="106" width="120" height="46" rx="8"/>
+  <text x="232" y="126">staging schema</text>
+  <text x="228" y="142" class="t-dim">untrusted input</text>
+
+  <rect class="box truth" x="400" y="106" width="120" height="46" rx="8"/>
+  <text x="412" y="126">NetBox</text>
+  <text x="404" y="142" class="t-dim">source of truth</text>
+
+  <rect class="box truth" x="545" y="106" width="80" height="46" rx="8"/>
+  <text x="556" y="126">jobs</text>
+  <text x="552" y="142" class="t-dim">GraphQL</text>
+
+  <path class="ln" d="M140 83 L220 118"/>
+  <path class="ln" d="M140 173 L220 138"/>
+  <path class="ln" d="M340 129 L400 129"/>
+  <path class="ln" d="M520 129 L545 129"/>
+</svg>
