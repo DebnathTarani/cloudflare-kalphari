@@ -21,7 +21,7 @@ use crate::core::registry;
 use crate::core::templates::{HomePage, NotFoundTemplate, ProjectDetailTemplate, ProjectGridTemplate};
 use crate::projects::all_projects;
 
-const SITE_TITLE: &str = "kalphari — network engineering & automation";
+const SITE_TITLE: &str = "Tarani Debnath — Network Engineering & Automation";
 const SITE_TAGLINE: &str = "Case studies from the lab: CML simulations, multi-vendor \
                             automation, NetBox as source of truth, and local AI agents.";
 

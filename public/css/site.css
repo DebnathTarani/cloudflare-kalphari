@@ -55,14 +55,29 @@ body {
 /* chrome */
 
 .site-header {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line);
-  margin-bottom: 2rem;
+  position: relative;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 1rem; padding: 1.5rem 0 1.05rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
 }
-.brand { margin: 0; font-weight: 600; }
-.brand a { color: var(--ink); text-decoration: none; }
-.brand a:hover { color: var(--accent); }
-.brand__prompt { color: var(--accent); font-family: var(--font-mono); margin-right: 0.4rem; }
+/* one deliberate accent: a short dash anchoring the header rule */
+.site-header::after {
+  content: ""; position: absolute; left: 0; bottom: -1px;
+  width: 4.5rem; height: 3px; border-radius: 2px;
+  background: var(--accent);
+}
+
+.brand { display: flex; align-items: baseline; gap: 0.55rem; text-decoration: none; }
+.brand__prompt { color: var(--accent); font-family: var(--font-mono); font-size: 1.05rem; }
+.brand__text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand__name { color: var(--ink); font-weight: 700; font-size: 1.06rem; letter-spacing: -0.01em; }
+.brand__role { color: var(--ink-dim); font-size: 0.72rem; }
+.brand:hover .brand__name, .brand:focus-visible .brand__name { color: var(--accent); }
+
+.site-nav { display: flex; align-items: center; gap: 1rem; }
+.site-nav__link { color: var(--ink-dim); text-decoration: none; font-size: 0.78rem; }
+.site-nav__link:hover, .site-nav__link:focus-visible { color: var(--accent); }
 
 .theme-toggle {
   font: inherit; font-size: 0.8125rem;
@@ -168,9 +183,20 @@ pre code { color: var(--ink); }
 /* footer */
 
 .site-footer {
-  margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
-  color: var(--ink-dim); font-size: 0.8125rem;
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--line);
+  padding: 1.3rem 0 0.2rem;
 }
+.site-footer__inner {
+  display: flex; flex-wrap: wrap;
+  align-items: baseline; justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+}
+.site-footer__credit { margin: 0; color: var(--ink); font-size: 0.9rem; }
+.site-footer__nav { display: flex; gap: 1rem; }
+.site-footer__nav a { color: var(--ink-dim); text-decoration: none; font-size: 0.78rem; }
+.site-footer__nav a:hover, .site-footer__nav a:focus-visible { color: var(--accent); }
+.site-footer__note { margin: 0; color: var(--ink-dim); font-size: 0.72rem; }
 
 /* a11y & motion */
 

@@ -71,6 +71,7 @@ mod tests {
     #[test]
     fn home_renders_all_seed_titles_and_filter_pills() {
         let html = home_for_active("");
+        assert!(html.contains("Tarani Debnath"));
         assert!(html.contains("CML Enterprise Network Simulation Lab"));
         assert!(html.contains("Network Automation Engine"));
         assert!(html.contains("NetBox Integrations Pipeline"));

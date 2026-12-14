@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ project.title }} — kalphari</title>
+  <title>{{ project.title }} — Tarani Debnath</title>
   <meta name="description" content="{{ project.tagline }}">
   <link rel="canonical" href="/projects/{{ project.slug }}">
   <link rel="stylesheet" href="/css/site.css">
@@ -18,14 +18,21 @@
 <body>
   <a class="skip-link" href="#case-study">Skip to case study</a>
   <header class="site-header">
-    <p class="brand">
+    <a class="brand" href="/">
       <span class="brand__prompt" aria-hidden="true">$</span>
-      <a href="/">kalphari — network engineering &amp; automation</a>
-    </p>
-    <button class="theme-toggle" id="theme-toggle" type="button"
-            aria-label="Switch between dark and light theme">
-      <span aria-hidden="true">◐</span> theme
-    </button>
+      <span class="brand__text">
+        <span class="brand__name">Tarani Debnath</span>
+        <span class="brand__role mono">Network Engineering &amp; Automation</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="site-nav__link mono" href="/#work">work</a>
+      <a class="site-nav__link mono" href="/api/projects">api</a>
+      <button class="theme-toggle" id="theme-toggle" type="button"
+              aria-label="Switch between dark and light theme">
+        <span aria-hidden="true">◐</span> theme
+      </button>
+    </nav>
   </header>
 
   <main class="study" id="case-study">
@@ -90,7 +97,15 @@
   </main>
 
   <footer class="site-footer">
-    <p>Built with Rust on Cloudflare Workers — deployed via GitHub Actions.</p>
+    <div class="site-footer__inner">
+      <p class="site-footer__credit">© 2026 <strong>Tarani Debnath</strong></p>
+      <nav class="site-footer__nav mono" aria-label="Footer">
+        <a href="/#work">work</a>
+        <a href="/api/projects">json api</a>
+        <a href="/health">health</a>
+      </nav>
+      <p class="site-footer__note mono">rust · wasm · cloudflare workers — shipped via github actions</p>
+    </div>
   </footer>
 
   <script src="/js/site.js" defer></script>
