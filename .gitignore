@@ -6,3 +6,4 @@
 /node_modules/
 _states/
 skills-lock.json.bak
+.DS_Store
