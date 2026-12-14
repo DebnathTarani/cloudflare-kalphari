@@ -72,11 +72,12 @@ mod tests {
     fn home_renders_all_seed_titles_and_filter_pills() {
         let html = home_for_active("");
         assert!(html.contains("Tarani Debnath"));
-        assert!(html.contains("CML Enterprise Network Simulation Lab"));
-        assert!(html.contains("Network Automation Engine"));
-        assert!(html.contains("NetBox Integrations Pipeline"));
-        assert!(html.contains("Local AI Agents"));
-        // Filter bar covers every category plus the All default.
+        assert!(html.contains("Declarative Network Infrastructure as Code"));
+        assert!(html.contains("DDI REST API Lifecycle Automation"));
+        assert!(html.contains("NetBox Source-of-Truth Ecosystem"));
+        // askama escapes "&" as "&#38;" in Html output.
+        assert!(html.contains("Local AI Agents &#38; Inference Platform"));
+        // Filter bar covers every current category plus the All default.
         for category in ProjectCategory::ALL {
             assert!(html.contains(&format!("href=\"/?category={}\"", category.slug())));
         }
@@ -86,24 +87,24 @@ mod tests {
     #[test]
     fn grid_partial_renders_only_the_selected_category() {
         let html = ProjectGridTemplate {
-            active_slug: "netbox",
-            projects: crate::core::registry::projects_in_category(ProjectCategory::NetBox),
+            active_slug: "source-of-truth",
+            projects: crate::core::registry::projects_in_category(ProjectCategory::SourceOfTruth),
         }
         .render()
         .expect("grid renders");
 
-        assert!(html.contains("NetBox Integrations Pipeline"));
-        assert!(!html.contains("CML Enterprise Network Simulation Lab"));
+        assert!(html.contains("NetBox Source-of-Truth Ecosystem"));
+        assert!(!html.contains("Declarative Network Infrastructure as Code"));
         assert!(!html.contains("<!doctype"), "partial must not be a full page");
     }
 
     #[test]
     fn project_detail_renders_case_study_for_enabled_project() {
-        let project = project_by_slug("cml-enterprise-lab").expect("seed project");
+        let project = project_by_slug("terraform-network-iac").expect("seed project");
         let html = ProjectDetailTemplate { project }.render().expect("detail renders");
-        assert!(html.contains("CML Enterprise Network Simulation Lab"));
-        assert!(html.contains("/projects/cml-enterprise-lab"));
-        assert!(html.contains("Lab Design"));
+        assert!(html.contains("Declarative Network Infrastructure as Code"));
+        assert!(html.contains("/projects/terraform-network-iac"));
+        assert!(html.contains("Design Approach"));
         assert!(html.contains("<h2"));
     }
 

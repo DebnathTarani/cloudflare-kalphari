@@ -86,11 +86,11 @@ mod tests {
 
     #[test]
     fn disabled_projects_are_excluded_from_listings_and_slug_lookups() {
-        let enabled_a = StubProject(meta_with_enabled("a", ProjectCategory::CmlLabs, true));
-        let enabled_b = StubProject(meta_with_enabled("b", ProjectCategory::NetBox, true));
+        let enabled_a = StubProject(meta_with_enabled("a", ProjectCategory::Simulation, true));
+        let enabled_b = StubProject(meta_with_enabled("b", ProjectCategory::SourceOfTruth, true));
         let disabled = StubProject(meta_with_enabled(
             "hidden",
-            ProjectCategory::NetBox,
+            ProjectCategory::SourceOfTruth,
             false,
         ));
         let registry = vec![
@@ -105,13 +105,13 @@ mod tests {
         assert_eq!(listed.len(), 2);
         assert!(listed.iter().all(|m| m.slug != "hidden"));
 
-        let netbox: Vec<ProjectMeta> = registry
+        let sot: Vec<ProjectMeta> = registry
             .iter()
-            .filter(|p| p.meta().category == ProjectCategory::NetBox)
+            .filter(|p| p.meta().category == ProjectCategory::SourceOfTruth)
             .flat_map(|p| metas_for(std::iter::once(p.meta())))
             .collect();
-        assert_eq!(netbox.len(), 1);
-        assert_eq!(netbox[0].slug, "b");
+        assert_eq!(sot.len(), 1);
+        assert_eq!(sot[0].slug, "b");
 
         // A slug lookup that takes the enabled flag into account rejects it.
         assert!(registry
@@ -148,36 +148,53 @@ mod tests {
     }
 
     #[test]
-    fn the_four_seed_projects_are_registered_and_enabled() {
+    fn all_thirteen_showcase_modules_are_registered_and_enabled() {
         let metas = enabled_projects();
+        assert_eq!(metas.len(), 13, "expected 13 registered showcase projects");
         let slugs: Vec<&str> = metas.iter().map(|m| m.slug).collect();
-        assert!(slugs.contains(&"cml-enterprise-lab"));
-        assert!(slugs.contains(&"network-automation-engine"));
-        assert!(slugs.contains(&"netbox-integrations"));
-        assert!(slugs.contains(&"local-ai-agents"));
+        assert!(slugs.contains(&"terraform-network-iac"));
+        assert!(slugs.contains(&"ddi-rest-api-automation"));
+        assert!(slugs.contains(&"palo-alto-panorama-sdk"));
+        assert!(slugs.contains(&"nornir-scrapli-netmiko-suite"));
+        assert!(slugs.contains(&"sdwan-vmanage-rest-api"));
+        assert!(slugs.contains(&"solarwinds-api-swql"));
+        assert!(slugs.contains(&"armis-dynamic-network-sync"));
+        assert!(slugs.contains(&"servicenow-cmdb-relationship-sync"));
+        assert!(slugs.contains(&"it-ot-asset-classification-reporter"));
+        assert!(slugs.contains(&"netbox-source-of-truth-ecosystem"));
+        assert!(slugs.contains(&"gnoi-iosxe-os-upgrade-engine"));
+        assert!(slugs.contains(&"cml-enterprise-lab-topologies"));
+        assert!(slugs.contains(&"local-ai-agents-inference-platform"));
     }
 
     #[test]
     fn category_filtering_returns_only_matching_enabled_projects() {
-        let netbox = projects_in_category(ProjectCategory::NetBox);
-        assert!(!netbox.is_empty());
-        assert!(netbox.iter().all(|m| m.category == ProjectCategory::NetBox));
+        let sot = projects_in_category(ProjectCategory::SourceOfTruth);
+        assert!(!sot.is_empty());
+        assert!(sot.iter().all(|m| m.category == ProjectCategory::SourceOfTruth));
 
-        let cml = projects_in_category(ProjectCategory::CmlLabs);
-        assert_eq!(cml.len(), 1);
-        assert_eq!(cml[0].slug, "cml-enterprise-lab");
+        let sim = projects_in_category(ProjectCategory::Simulation);
+        assert_eq!(sim.len(), 1);
+        assert_eq!(sim[0].slug, "cml-enterprise-lab-topologies");
 
-        // Infrastructure is a valid filter that simply has no seeds yet.
-        assert!(projects_in_category(ProjectCategory::Infrastructure).is_empty());
+        // Every category in the filter bar resolves and stays consistent.
+        for category in ProjectCategory::ALL {
+            let listed = projects_in_category(category);
+            assert!(listed.iter().all(|m| m.category == category));
+            assert!(listed.iter().all(|m| m.enabled));
+        }
     }
 
     #[test]
     fn slug_lookup_resolves_enabled_projects_only() {
-        assert!(project_by_slug("local-ai-agents").is_some());
-        assert!(project_by_slug("local-ai-agents").unwrap().enabled);
+        assert!(project_by_slug("local-ai-agents-inference-platform").is_some());
+        assert!(project_by_slug("local-ai-agents-inference-platform").unwrap().enabled);
         assert!(project_by_slug("non-existent").is_none());
         assert!(!is_enabled("non-existent"));
-        assert!(is_enabled("netbox-integrations"));
+        // Retired legacy slugs stay unresolvable after the module swap.
+        assert!(!is_enabled("netbox-integrations"));
+        assert!(!is_enabled("cml-enterprise-lab"));
+        assert!(is_enabled("netbox-source-of-truth-ecosystem"));
     }
 
     #[test]

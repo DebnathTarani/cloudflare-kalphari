@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="Terraform IaC flow: structured variables, plan review, apply across three provider-managed estates">
+  <style>
+    .box { fill: #1a2029; stroke: #2a3340; }
+    .state { stroke: #5aa7d8; }
+    .est { stroke: #6fbf73; }
+    .gate { stroke: #e8a33d; }
+    .ln { stroke: #8b98a8; stroke-width: 1.5; fill: none; marker-end: url(#ar4); }
+    text { fill: #dbe2ea; font: 12px ui-monospace, Menlo, monospace; }
+    .t-dim { fill: #8b98a8; font-size: 10px; }
+  </style>
+  <defs>
+    <marker id="ar4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#8b98a8"/>
+    </marker>
+  </defs>
+
+  <rect class="box state" x="20" y="90" width="130" height="48" rx="8"/>
+  <text x="34" y="110">variables</text>
+  <text x="28" y="126" class="t-dim">for_each device maps</text>
+
+  <rect class="box gate" x="200" y="90" width="110" height="48" rx="8"/>
+  <text x="222" y="110">plan</text>
+  <text x="212" y="126" class="t-dim">review + drift</text>
+
+  <rect class="box state" x="360" y="90" width="110" height="48" rx="8"/>
+  <text x="380" y="110">apply</text>
+  <text x="368" y="126" class="t-dim">isolated state</text>
+
+  <rect class="box est" x="510" y="40" width="110" height="40" rx="8"/>
+  <text x="524" y="57">IOS-XE</text>
+  <text x="518" y="72" class="t-dim">campus</text>
+
+  <rect class="box est" x="510" y="100" width="110" height="40" rx="8"/>
+  <text x="524" y="117">NX-OS</text>
+  <text x="518" y="132" class="t-dim">data center</text>
+
+  <rect class="box est" x="510" y="160" width="110" height="40" rx="8"/>
+  <text x="522" y="177">Meraki</text>
+  <text x="516" y="192" class="t-dim">cloud edge</text>
+
+  <path class="ln" d="M150 114 L200 114"/>
+  <path class="ln" d="M310 114 L360 114"/>
+  <path class="ln" d="M470 106 L510 62"/>
+  <path class="ln" d="M470 114 L510 118"/>
+  <path class="ln" d="M470 122 L510 178"/>
+</svg>

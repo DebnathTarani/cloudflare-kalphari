@@ -7,37 +7,41 @@ use serde::{Deserialize, Serialize};
 /// High-level categories used by the landing-page filter bar and the JSON API.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum ProjectCategory {
-    /// Cisco Modeling Labs simulation environments and multi-vendor labs.
-    CmlLabs,
-    /// Discovery, compliance and lifecycle automation across vendors.
+    /// Nornir/Scrapli/Netmiko harnesses and model-driven OS lifecycles.
     NetworkAutomation,
-    /// Local AI agents, structured inference and automation workflows.
+    /// Terraform providers and declarative infrastructure definitions.
+    IaCCloud,
+    /// NetBox, DDI and ServiceNow pipelines that keep one truth.
+    SourceOfTruth,
+    /// SolarWinds telemetry, Armis visibility and firewall toolkits.
+    SecurityObservability,
+    /// CML and Containerlab simulation rigs used for pre-production.
+    Simulation,
+    /// Local inference, MCP tool servers and event-driven agents.
     AiAgents,
-    /// NetBox as the source of truth and CMDB synchronization pipelines.
-    NetBox,
-    /// Everything else: edge infrastructure, tooling and plumbing.
-    Infrastructure,
 }
 
 impl ProjectCategory {
     /// Every category in canonical display order, used to render the filter bar.
-    pub const ALL: [ProjectCategory; 5] = [
-        ProjectCategory::CmlLabs,
+    pub const ALL: [ProjectCategory; 6] = [
         ProjectCategory::NetworkAutomation,
+        ProjectCategory::IaCCloud,
+        ProjectCategory::SourceOfTruth,
+        ProjectCategory::SecurityObservability,
+        ProjectCategory::Simulation,
         ProjectCategory::AiAgents,
-        ProjectCategory::NetBox,
-        ProjectCategory::Infrastructure,
     ];
 
     /// URL-safe slug used by `?category=<slug>` filters and anchor links.
     #[must_use]
     pub const fn slug(self) -> &'static str {
         match self {
-            ProjectCategory::CmlLabs => "cml-labs",
             ProjectCategory::NetworkAutomation => "network-automation",
+            ProjectCategory::IaCCloud => "iac-cloud",
+            ProjectCategory::SourceOfTruth => "source-of-truth",
+            ProjectCategory::SecurityObservability => "security-observability",
+            ProjectCategory::Simulation => "simulation",
             ProjectCategory::AiAgents => "ai-agents",
-            ProjectCategory::NetBox => "netbox",
-            ProjectCategory::Infrastructure => "infrastructure",
         }
     }
 
@@ -45,11 +49,12 @@ impl ProjectCategory {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            ProjectCategory::CmlLabs => "CML Labs",
             ProjectCategory::NetworkAutomation => "Network Automation",
+            ProjectCategory::IaCCloud => "IaC & Cloud",
+            ProjectCategory::SourceOfTruth => "Source of Truth & CMDB",
+            ProjectCategory::SecurityObservability => "Security & Observability",
+            ProjectCategory::Simulation => "CML & Simulation",
             ProjectCategory::AiAgents => "AI Agents",
-            ProjectCategory::NetBox => "NetBox",
-            ProjectCategory::Infrastructure => "Infrastructure",
         }
     }
 
@@ -57,11 +62,12 @@ impl ProjectCategory {
     #[must_use]
     pub const fn badge_class(self) -> &'static str {
         match self {
-            ProjectCategory::CmlLabs => "badge--cml",
             ProjectCategory::NetworkAutomation => "badge--automation",
+            ProjectCategory::IaCCloud => "badge--iac",
+            ProjectCategory::SourceOfTruth => "badge--source",
+            ProjectCategory::SecurityObservability => "badge--security",
+            ProjectCategory::Simulation => "badge--sim",
             ProjectCategory::AiAgents => "badge--ai",
-            ProjectCategory::NetBox => "badge--netbox",
-            ProjectCategory::Infrastructure => "badge--infra",
         }
     }
 
